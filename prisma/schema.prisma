@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Document {
+  id          String    @id @default(cuid())
+  title       String
+  description String
+  category    String    // Add this line
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  blocks      Block[]
+}
+model Video {
+  id          String    @id @default(cuid())
+  title       String
+  filename    String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+model Quiz {
+  id          String    @id @default(cuid())
+  title       String
+  document    String
+  description String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Block {
+  id          String   @id @default(cuid())
+  type        String
+  content     Json
+  order       Int
+  documentId  String
+  document    Document @relation(fields: [documentId], references: [id])
+}
